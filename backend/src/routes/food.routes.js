@@ -11,4 +11,6 @@ router.post('/', authMiddleware.authFoodPartnerMiddleware, upload.single('video'
 
 router.get('/', authMiddleware.authUserMiddleware, foodController.getFoodItems)
 
+router.get("/", authMiddleware.authFoodPartnerMiddleware, foodController.getFoodItems)
+
 module.exports = router;

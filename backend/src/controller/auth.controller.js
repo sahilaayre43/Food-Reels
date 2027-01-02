@@ -87,7 +87,7 @@ function logoutUser(req, res) {
 
 async function registerFoodPartner(req, res) {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, phone, address, contactName } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -102,15 +102,20 @@ async function registerFoodPartner(req, res) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const foodPartner = await foodPartnerModel.create({
-      name,
-      email,
-      password: hashedPassword,
+      name, email, password: hashedPassword, phone, address, contactName
     });
     setAuthCookie(res, foodPartner._id);
 
     return res.status(201).json({
       message: "Food partner registered successfully.",
-      foodPartner: { name, email },
+      foodPartner: { 
+        _id: foodPartner._id,
+        name: foodPartner.name, 
+        email: foodPartner.email,
+        phone: foodPartner.phone,
+        address: foodPartner.address,
+        contactName: foodPartner.contactName 
+      },
     });
   } catch (error) {
     return res.status(500).json({

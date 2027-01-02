@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require('mongoose');
 
 const foodSchema = new mongoose.Schema(
   {
@@ -23,6 +23,6 @@ const foodSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const FoodModel = mongoose.model("Food", foodSchema);
+const FoodModel = mongoose.model('Food', foodSchema);
 
-export default FoodModel;
+module.exports = FoodModel;
